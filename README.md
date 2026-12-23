@@ -9,7 +9,7 @@
 
 ### A powerful, all-in-one Lovelace card for Home Assistant — combining control, monitoring, visualization and custom logic in one highly configurable card.
 
-![Piotras Smart Button - Demo3_3_0](https://raw.githubusercontent.com/Piotras1/piotras-smart-button/refs/heads/main/img/Piotras%20Smart%20Button_3_3_0.png)
+![Piotras Smart Button - Demo3_3_0](https://raw.githubusercontent.com/Piotras1/piotras-smart-button/refs/heads/main/img/Piotras%20Smart%20Button_3_3_0v2.png)
 
 ### 📚 Why another button card?
 
