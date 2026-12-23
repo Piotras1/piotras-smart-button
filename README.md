@@ -9,7 +9,7 @@
 
 ### A powerful, all-in-one Lovelace card for Home Assistant — combining control, monitoring, visualization and custom logic in one highly configurable card.
 
-![Piotras Smart Button - Demo](https://raw.githubusercontent.com/Piotras1/piotras-smart-button/refs/heads/main/img/Neonowy%20baner%20Piotras%20Smart%20Button.jpg)
+![Piotras Smart Button - Demo](https://raw.githubusercontent.com/Piotras1/piotras-smart-button/refs/heads/main/img/Neonowy%20baner%20Piotras%20Smart%20Button_3_3_0.png)
 
 ### 📚 Why another button card?
 
@@ -17,6 +17,8 @@
 It combines controls, status displays, visualizations and custom logic into a single card. Set it up in the visual editor — no YAML needed — or build your own panels with Custom Data.**
 
 **🆕 Starting with v3.0, `custom_tap`: make any element you generate clickable, keep your own state on the card and build complete panels — keypads, charts, control boards — from a single card.**
+
+**⚡ v3.3.0: a faster card and a faster visual editor, with the same features. See the [release notes](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/release_3_3_0.md).**
 
 ---
 
@@ -41,7 +43,7 @@ Pick an entity and set everything up from the Home Assistant UI: layout, size, i
 No programming needed. Write your own text for each state (**Custom State Labels**, including HTML and time-of-day greetings), decide which states count as "on" and lock the card while something is running (**Custom States On & Blockade**), or hide the whole card when it doesn't matter (**Conditional Visibility**).
 
 ### 🧩 Level 3 — Pro: `custom_data` and `custom_tap` (v3.0)
-Write your own JavaScript to read any entities and compute values, text and colors (**Custom Data**), then make anything you generate clickable and keep your own state on the card (**Custom Tap**). No main entity is needed, so the card becomes a blank canvas for keypads, charts and multi-device control panels — all inside a single card.
+Write your own JavaScript to read any entities and compute values, text and colors (**Custom Data**), then make anything you generate clickable and keep your own state on the card (**Custom Tap**). No main entity is needed, so the card becomes a blank canvas for keypads, charts and multi-device control panels — all inside a single card. If you want a canvas without any built-in element, use the [Blank Card](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/blank_card_3.md).
 
 ### 🎯 Made for every setup
 - **Follows your theme** — text, icon, background, border and bar colors can be set to `auto` to match your Home Assistant theme in light and dark mode. `card_width` and `card_height` can also be `auto`, so the card fits its content.
@@ -81,7 +83,7 @@ Write your own JavaScript to read any entities and compute values, text and colo
 4. Go to **Settings → Dashboards → Resources**.
 5. Click **Add Resource** and enter:
 ```
-/local/piotras-smart-button/piotras-smart-button-loader.js?v=3.2.0
+/local/piotras-smart-button/piotras-smart-button-loader.js?v=3.3.0
 ```
 - Resource type: **JavaScript Module**
 6. Hard reload your browser (`Ctrl+Shift+R`).
@@ -117,6 +119,7 @@ Each guide has screenshots and ready-to-use YAML.
 | 📅 Calendar | `on.calendar` | [calendar](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/calendar_3.md) |
 | 🧭 Navigation menu | — | [navigation](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/navigation_3.md) |
 | 🔘 Chip buttons | any entity | [chip](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/chip_3.md) |
+| 🖼️ Clean canvas | no entity needed | [Blank Card](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/blank_card_3.md) |
 | 🧩 Anything else | no entity needed | [Custom Data](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/custom_data_guide_3.md) |
 
 ---
@@ -132,6 +135,7 @@ Each guide has screenshots and ready-to-use YAML.
 | 🏷️ Custom State Labels | [Labels](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/custom_states_labels_3.md) |
 | 🎛️ Custom States On & Blockade | [States & Blockade](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/custom_states_on_and_custom_blockade_3.md) |
 | 👁️ Conditional Visibility | [visible_if](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/visible_if_3.md) |
+| 🖼️ Blank Card (clean canvas) | [Blank Card](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/blank_card_3.md) |
 | 🤖 Write code with AI | [AI helper](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/ai_helper_3.md) |
 
 ---
@@ -140,6 +144,7 @@ Each guide has screenshots and ready-to-use YAML.
 
 | | |
 |---|---|
+| 📚 [Discussions Index](https://github.com/Piotras1/piotras-smart-button/blob/main/docs/card_guides_3.md) | A list of community guides and ready-made modules, with links. |
 | 💬 [Show & Tell](https://github.com/Piotras1/piotras-smart-button/discussions/categories/show-and-tell) | Dashboards and setups shared by the community — good for ideas. |
 | 🧩 [Custom Data Modules](https://github.com/Piotras1/piotras-smart-button/discussions/categories/custom-data-modules) | Ready-made `custom_data` modules to copy and paste. |
 | 📈 [PSB History Engine](https://github.com/Piotras1/psb-history-engine) | Companion HACS integration that keeps a rolling history of any numeric entity, <br>so you can build fast charts with `custom_data`. |
