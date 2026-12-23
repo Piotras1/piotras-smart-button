@@ -2,34 +2,29 @@
  * PIOTRAS SMART BUTTON
  * Loader for Home Assistant Custom Card
  *
- * Add this single file to HA Resources.
+ * Add this single file to HA Resources as type "JavaScript Module".
  * Card and editor files must be in the same directory.
  *
  * Compatible with:
  *   - HACS installation (/hacsfiles/...)
  *   - Manual installation (/local/...)
- *   - ES module and classic script loading
+ *
+ * After updating any of the files, bump VERSION below (and the ?v=
+ * of this loader in HA Resources) so the browser does not use a cached copy.
  */
 
-const VERSION = '3.2.0';
+const VERSION = '3.3.0';
 const COMPONENT = 'piotras-smart-button';
 
-// ── Base path detection ───────────────────────────────────────────────────────
-let BASE;
-try {
-  const url = import.meta.url;
-  BASE = url.substring(0, url.lastIndexOf('/') + 1);
-} catch {
-  const src = document.currentScript?.src || '';
-  BASE = src ? src.substring(0, src.lastIndexOf('/') + 1) : '/local/';
-}
+// ── Base path detection (the directory this loader was loaded from) ──────────
+const BASE = import.meta.url.substring(0, import.meta.url.lastIndexOf('/') + 1);
 
 // ── Load card + editor ───────────────────────────────────────────────────────
 import(`${BASE}${COMPONENT}.js?v=${VERSION}`)
   .catch(e => console.error(`[piotras-smart-button] Failed to load: ${COMPONENT}.js`, e));
 
 import(`${BASE}${COMPONENT}-editor.js?v=${VERSION}`)
-  .catch(() => console.warn(`[piotras-smart-button] No editor found: ${COMPONENT}-editor.js`));
+  .catch(e => console.warn(`[piotras-smart-button] Editor failed to load: ${COMPONENT}-editor.js`, e));
 
 // ── Register card in HA card picker ─────────────────────────────────────────
 window.customCards = window.customCards || [];
