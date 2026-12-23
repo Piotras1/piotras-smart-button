@@ -13,15 +13,15 @@ A card for `vacuum` entities. It shows what the vacuum is doing, moves the icon 
 
 ## Setup
 
-- Open the tab **🧹 Vacuum Buttons** and switch on Show control buttons (start / pause / dock) (`show_more: true`). Without it, the buttons are not shown.
-- In the same tab, set the Bar height (`slider_height`, 16–60 px). It sets the size of the bar, of the buttons and of their icons. For buttons, 24 or more is a good choice.
-- To change the colors, use Bar color (`bar_color`) and Bar icons color (`bar_icon_color`) in the same tab. If you leave Bar icons color empty, the icons on the buttons use `icon_color` and `icon_color_on`.
+- Open the tab **🧹 Vacuum Buttons** and switch on **Show control buttons (start / pause / dock)** (`show_more: true`). Without it, the buttons are not shown.
+- In the same tab, set the **Bar height** (`slider_height`, 16–60 px). It sets the size of the bar, of the buttons and of their icons. For buttons, 24 or more is a good choice.
+- To change the colors, use **Bar color** (`bar_color`) and **Bar icons color** (`bar_icon_color`) in the same tab. If you leave **Bar icons color** empty, the icons on the buttons use `icon_color` and `icon_color_on`.
 - A vacuum card has no power options, so this tab shows only the switch, the bar height and the colors.
 - To change the state text, write your own text for each state in `custom_states_labels` (YAML). See below.
 - To change which states light the card, set `custom_states_on` (YAML). For example, add `paused` to keep the card lit when the vacuum is paused.
-- To configure icon colors, use the following options:
-   - icon_color: '#9e9e9e' — sets the icon color when the card is off.
-   - icon_color_on: '#4caf50' — sets the icon color when the card is lit.
+- To set the icon colors, use these options:
+   - `icon_color: '#9e9e9e'` — the icon color when the card is off.
+   - `icon_color_on: '#4caf50'` — the icon color when the card is lit.
 
 ## Your own text for each state
 

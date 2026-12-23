@@ -47,3 +47,5 @@ Explore creative use cases, share your own creations, or copy-paste ready-made m
 ---
 
 > 💡 **Tip:** You can suggest new modules or share your own creations by starting a new discussion in the respective category on the [GitHub Discussions page](https://github.com/Piotras1/piotras-smart-button/discussions).
+
+> 🔙 Back to the [Main README](../README.md)

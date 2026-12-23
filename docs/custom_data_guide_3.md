@@ -40,7 +40,7 @@ icon_color: customData.color
 show_more: customData.running
 ```
 
-The card calculates `custom_data` again every time Home Assistant sends an update. An entry can use the entries written above it, so you can build the result in steps: first a number, then a text, then a color.
+The card calculates `custom_data` again when something it reads changes, for example an entity that your templates read (see [When the card recalculates](configuration_3.md#when-the-card-recalculates)). An entry can use the entries written above it, so you can build the result in steps: first a number, then a text, then a color.
 
 You can also write a template in another option, for example `name: "p{{{ return customData.avg + '°C'; }}}q"`. It can use `customData`, but it cannot read entities. It is simpler to put the whole calculation in `custom_data`, and to write only a reference in the option.
 
@@ -71,8 +71,8 @@ You can use a reference to `custom_data` (or a template) in these options:
 | Group | Options |
 |---|---|
 | Text | `name`, `name_on`, `name_off` |
-| Icon | `icon`, `icon_on`, `icon_off`, `icon_color`, `icon_color_on`, `icon_size`, `icon_wrap_size`, `icon_over_size`, `icon_style` |
-| Colors and style | `text_color`, `value_color`, `background_color1`, `background_color2`, `background_color3`, `background_gradient`, `background_gradient_angle`, `border_color`, `border_width`, `border_radius`, `box_shadow`, `font_style` |
+| Icon | `icon`, `icon_on`, `icon_color`, `icon_color_on`, `icon_size`, `icon_wrap_size`, `icon_over_size`, `icon_style` |
+| Colors and style | `text_color`, `value_color`, `background_color1`, `background_color2`, `background_color3`, `background_gradient_angle`, `border_color`, `border_width`, `border_radius`, `box_shadow`, `font_style` |
 | Size | `card_width`, `card_height`, `name_size`, `state_size` |
 | Images | `background_image_on`, `background_image_off`, `image_filter_on`, `image_filter_off` |
 | Visibility | `show_more`, `show_player`, `show_state`, `show_name`, `show_icon` |
@@ -139,7 +139,7 @@ The power is read in `custom_data`. `show_more` takes the result, so the power b
 
 ## When something does not work
 
-The card writes errors in the browser console. The messages start with `[piotras-smart-button]`. In Chrome, press F12 and open the **Console** tab.
+The card writes errors in the browser console. The messages start with `[PSB]`. In Chrome, press F12 and open the **Console** tab.
 
 | What you see | Reason |
 |---|---|
@@ -152,7 +152,7 @@ Good to know:
 
 - The result of `name` is shown as HTML. Do not put text from an unknown source in it.
 - A value you do not set stays as the card has it by default.
-- Keep the templates short. The card runs them at every update.
+- Keep the templates short. The card runs them every time it recalculates.
 
 ## Go further
 

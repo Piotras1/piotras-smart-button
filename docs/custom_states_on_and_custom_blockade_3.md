@@ -116,7 +116,7 @@ The card looks "on" when the door is open or moving. While the door is moving, t
 ## Good to know
 
 - Both options need `entity`. Without it, they do nothing.
-- The card checks the lists when Home Assistant sends an update.
+- The card checks the lists again when the entity changes. See [When the card recalculates](configuration_3.md#when-the-card-recalculates).
 - The older name `vacuum_states_on` is still read, but only for entities that are not a vacuum. For a vacuum, use `custom_states_on`.
 
 ## Go further

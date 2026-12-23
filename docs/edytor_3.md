@@ -144,6 +144,6 @@ The visual editor does not remove them. When you change something in the visual 
 
 ## If the editor shows an error message
 
-If the card has a value that the editor cannot show, for example text where a number is expected, the editor shows a short message instead of the tabs. Switch to the code editor, fix the value, and the tabs come back. The reason is written in the browser console (F12), in lines that start with `[PSB editor]`.
+If the card has a value that the editor cannot show, for example text where a number is expected, the editor shows a short message instead of the tabs. The editor builds only the tab that is open, so a wrong value may show the message only when you open the tab with that option. Switch to the code editor, fix the value, and the tabs come back. The reason is written in the browser console (F12), in lines that start with `[PSB editor]`.
 
 > 🔙 Back to the [Main README](../README.md)

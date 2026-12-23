@@ -1,4 +1,4 @@
-# 🔹 Socket & Power Monitoring
+# 🎛️ Socket & Power Monitoring
 
 A card for smart sockets. It works with `switch` entities and shows a live power bar when you add a power sensor.
 

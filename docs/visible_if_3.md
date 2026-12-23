@@ -12,7 +12,7 @@ entity: switch.socket_1
 visible_if: false
 ```
 
-If `visible_if` is not set, the card is always shown. The card checks the condition every time Home Assistant sends an update, so the card appears and disappears on its own when the state changes.
+If `visible_if` is not set, the card is always shown. The card checks the condition again when something that the condition reads changes, so the card appears and disappears on its own when the state changes. See [When the condition is checked](#when-the-condition-is-checked).
 
 ## What you can put in `visible_if`
 
@@ -65,10 +65,21 @@ visible_if: |-
 
 The card is shown to users with administrator rights. Other users do not see it.
 
+## When the condition is checked
+
+The card checks `visible_if` together with the rest of its content. It checks it again when:
+
+- an entity that your template reads changes. The card notes which entities the template reads, for example `card._hass.states['binary_sensor.someone_home']`, and watches only those,
+- the language, the user or the theme of Home Assistant changes,
+- your configuration uses `Date` or `Intl`, for example `new Date().getHours()`. The card then checks the condition at most once per second,
+- the template lists all entities, for example with `Object.keys(card._hass.states)`. The card then checks it on every update.
+
+A change of any other entity does not run the template again. The full rule is in [When the card recalculates](configuration_3.md#when-the-card-recalculates).
+
 ## Good to know
 
 - You can use more than one entity in a template. For a longer template, use a YAML block with `|`.
-- The card is checked when Home Assistant sends an update. A condition that depends only on the clock, for example the hour, changes only at the next update.
+- A condition that depends on the clock, for example the hour, is checked at most once per second, and only when Home Assistant sends an update. On a very quiet system, the card can show the old result until the next update.
 - A hidden card does not react to taps. It is not displayed.
 - `visible_if` hides the card on the dashboard. It does not stop the entity or the actions from working in Home Assistant.
 - `visible_if` hides the card for the user who looks at the dashboard. It is not a security feature. Use Home Assistant permissions to protect devices.

@@ -1,4 +1,4 @@
-# 🔹 Mini Weather Card
+# 🌤️ Mini Weather Card
 
 A card for `weather` entities. It shows the current temperature, the weather condition and, if you want, humidity and wind.
 
@@ -17,6 +17,8 @@ A card for `weather` entities. It shows the current temperature, the weather con
 - These options work as usual: `icon_style`, `tap_action`, `double_tap_action`, `hold_action`, `show_state`.
 
 The `name` option does not show on this card, because the temperature takes its place.
+
+With `custom_states_labels` (YAML), the card can show a second badge with your own text for each temperature range, for example `Hot` above 26°. See [Custom State Labels](custom_states_labels_3.md#thermostat-and-weather-a-second-line).
 
 ## Setup
 

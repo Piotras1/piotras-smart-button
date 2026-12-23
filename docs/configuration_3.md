@@ -38,6 +38,7 @@ The colors that follow your theme change at once when you switch the theme.
 | `show_name` | `true` | Shows the name |
 | `show_state` | `true` | Shows the state badge |
 | `show_press_effect` | `true` | The card shrinks a little when you press it. Set `false` to turn it off |
+| `blank_card` | `false` | Turns the card into a clean canvas that shows only the `name`, as HTML. Write `true` without quotes. See [Blank Card](blank_card_3.md) |
 
 ## 📐 Size
 
@@ -122,7 +123,7 @@ While the cover is opening, the icon is `mdi:arrow-up-box`. While it is closing,
 |---|---|---|
 | `font_style` | `1` | `1` normal, `2` small caps, `3` monospace, `4` uppercase. Range in the editor: 1–4 |
 | `text_shadow` | `true` | The shadow under the text. Set `false` to remove it. It helps on a bright background, where the dark shadow looks dirty |
-| `name_size` | `14` | Name font size in px. Range in the editor: 6–40. On a calendar card, it is the size of the calendar text: the month name, the weekday letters and the day numbers |
+| `name_size` | `14` | Name font size in px. Range in the editor: 6–40 (6–60 on a clock card). On a calendar card, it is the size of the calendar text: the month name, the weekday letters and the day numbers |
 | `state_size` | `12` | State badge font size in px. Range in the editor: 6–40. On a calendar card, it is the size of the event details |
 | `text_color` | `#ffffff` | The color of the name. Use `auto` for the text color of your Home Assistant theme |
 | `value_color` | the value of `text_color` | The color of the state badge. Use `auto` for the text color of your theme |
@@ -359,6 +360,7 @@ These options are not in the visual editor.
 | `custom_states_labels` | Your own text for each state, or for each range of numbers | [Custom State Labels](custom_states_labels_3.md) |
 | `custom_states_on` | Which states count as "on" | [Custom States On & Blockade](custom_states_on_and_custom_blockade_3.md) |
 | `custom_blockade` | In which states the card is locked | [Custom States On & Blockade](custom_states_on_and_custom_blockade_3.md) |
+| `value2_size` | The font size of the second line of a thermostat and a weather card, which shows your own text from `custom_states_labels`. The default is `state_size` minus 5, and at least 8 | [Custom State Labels](custom_states_labels_3.md#thermostat-and-weather-a-second-line) |
 | `visible_if` | Shows or hides the card | [Conditional Visibility](visible_if_3.md) |
 
 More values that you can write only in YAML:
@@ -378,6 +380,19 @@ You can use a template or a reference to `custom_data` in most of the options ab
 
 If a template has an error, the card writes a message in the browser console and keeps working. When you read an entity in your code, write it in a safe way, for example `states['sensor.x']?.state`. Then a missing entity does not stop your code.
 
+## When the card recalculates
+
+The card does not redraw on every message from Home Assistant. It recalculates its templates, `custom_data` and `visible_if` only when something it uses has changed:
+
+- **An entity that the card reads:** the `entity`, `entity_battery_state`, `entity_watts`, `calendar_extended`, a sensor written in `max_watts`, and every entity that your templates read with `states[...]`.
+- **The language, the user or the theme** of Home Assistant.
+- **The clock, if your configuration uses `Date` or `Intl`,** for example a template that shows the time or the hour. The card then recalculates at most once per second, and at once when an entity that it reads changes. Before v3.3.0, it recalculated on every update of Home Assistant.
+- **Every update,** if a template lists all entities, for example with `Object.keys(states)`. The card cannot know which entities matter, so it checks them all.
+- **Relative time.** When a bar shows the time since the last change (a person or a device tracker), the card also recalculates on the first update that comes more than 30 seconds after the previous one.
+- **Your own code.** A function of `customTap.id_js` recalculates the card when it calls `card._updateState()`.
+
+A change of any other entity does not touch the card. This keeps a dashboard with many cards fast.
+
 ## Messages in the browser console
 
 The card never stops working because of a wrong entity or a wrong value. When something needs your attention, it writes a short message in the browser console (F12). Every message starts with `[PSB]`.
@@ -387,9 +402,10 @@ The card never stops working because of a wrong entity or a wrong value. When so
 | `[PSB] entity_battery_state "…" was not found in Home Assistant` | An entity id in `entity`, `entity_battery_state` or `entity_watts` does not exist. Check the id. The card keeps working without it. The message appears once, about 1.5 seconds after you stop typing in the editor |
 | `[PSB] … failed, the rest of the card keeps working` | A part of the card had a problem. The rest of the card is not affected. If it repeats, open an issue on GitHub and add this line and the YAML of the card |
 | `[PSB] Syntax error in p{{{ }}}q block`, `Template block execution error`, `Unsupported template syntax` | A template has a mistake. See [Custom Data & Templates](custom_data_guide_3.md) |
-| `[PSB] Error in custom_data['…']`, `Error in custom_tap['…']` | A `custom_data` or `custom_tap` code has a mistake |
+| `[PSB] Error in custom_data['…']`, `Error in custom_tap['…']`, `Error in custom_tap (JS)` | A `custom_data` code, a `custom_tap` entry or the function of a `customTap.id_js` element has a mistake |
 | `[PSB] custom_tap["…"] is not defined in the card config` | An element uses a `custom_tap` name that you did not define |
 | `[PSB editor] render failed` | The visual editor cannot show the configuration. See [Visual Editor](edytor_3.md#if-the-editor-shows-an-error-message) |
+| `[PSB editor] listeners failed` | The visual editor could not connect its controls. Reload the page. If it repeats, open an issue on GitHub |
 
 ## Guides by type of entity
 

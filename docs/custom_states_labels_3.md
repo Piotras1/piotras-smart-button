@@ -52,6 +52,8 @@ custom_states_labels:
   ">60": High
 ```
 
+An exact match always wins over the number rules. For a light, a fan or a cover, do not add the keys `on` or `open` if you want the percent rules to work, because the exact key would match first.
+
 ## Where the text appears
 
 - On most cards, the text replaces the state badge.
@@ -65,6 +67,43 @@ Three cards work a little differently:
 | Thermostat | The badge still shows the room temperature. Your text appears as a second badge. The card matches it against the heating state (`heating`, `cooling`), then the mode (`heat`, `off`), then the preset. The first match is shown |
 | Weather | The badge still shows the weather. Your text appears as a second badge. The card matches it against the temperature, so use number rules |
 | Clock | Your text appears under the clock as a greeting. The card matches it against the hour, from 0 to 23 |
+
+## Thermostat and weather: a second line
+
+On a thermostat and on a weather card, the badge keeps its usual value (the room temperature, the weather). Your text appears as a **second, smaller badge** below it.
+
+- **Thermostat.** The card looks for your text in three places, in this order: the heating state (`hvac_action`, for example `heating`, `cooling`, `idle`), the mode (the state, for example `heat`, `off`), and the preset (`preset_mode`, for example `eco`, `away`). The first match is shown. These are names, so write exact words. Number rules do not work here.
+- **Weather.** The card matches the temperature, so use number rules.
+- If nothing matches, the second line is not shown.
+- An empty text (`""`) is a valid match. It stops the search and shows nothing, so you can hide the second line for one state, for example `"off": ""`.
+- The size of the second line is `value2_size`. The default is `state_size` minus 5, and at least 8.
+
+```yaml
+type: custom:piotras-smart-button
+entity: climate.living_room
+name: Living Room
+custom_states_labels:
+  "off": ""
+  heating: Heating
+  eco: Eco
+value2_size: 10
+```
+
+## HTML in the text
+
+The text on the right is inserted as HTML. You can use `<b>`, `<br>`, emoji and `<span style='...'>`:
+
+```yaml
+custom_states_labels:
+  ">26": >-
+    <span style='background: rgba(0,0,0,0.5); padding: 4px 10px; border-radius: 6px; color: #ef4444; font-weight: bold;'>Hot! 🔥</span><br>
+    <span style='font-size: 15px; opacity: 0.85;'>Light and breezy.</span>
+```
+
+- A long text wraps by itself. To break a line in a chosen place, write `<br>`. The sign `\n` does not work.
+- Inside `style`, use single quotes (`style='...'`). Double quotes break the YAML of the key.
+- For a long text, use a folded block (`>-`), as above. The lines are joined into one text.
+- This works for every type of card on this page. The HTML changes only the look, not the matching.
 
 ## Example 1: words for a temperature sensor
 
@@ -99,9 +138,10 @@ The greeting needs **Show entity state** to be on (it is on by default). You can
 
 ## Good to know
 
-- The text on the right can also come from a template or from `custom_data`. See [Custom Data & Templates](custom_data_guide_3.md).
+- The text on the right can also come from a template or from `custom_data`. See [Custom Data & Templates](custom_data_guide_3.md). Only the right side can be a template or a reference. The left side is always a plain key. The right side must be the whole template or the whole reference, not a mix with other text. A template in a label can read `customData`, but not `states`. Read the entity in `custom_data` first.
+- Keys that start with `>` must be in quotes. Keys that start with `<` can be without quotes, but it is better to quote all number rules.
 - The older name `vacuum_states_labels` works in the same way.
-- The card checks the labels when Home Assistant sends an update. The greeting on the clock is checked every second, together with the clock.
+- The card checks the labels when something they read changes. See [When the card recalculates](configuration_3.md#when-the-card-recalculates). The greeting on the clock is checked every second, together with the clock.
 
 ## Go further
 

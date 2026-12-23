@@ -1,4 +1,4 @@
-# 🔹 Script Button
+# 📜 Script Button
 
 A button that runs a script or any Home Assistant service. It works with `script` entities and also without an entity. After the tap, it can show a countdown.
 

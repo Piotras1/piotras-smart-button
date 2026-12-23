@@ -7,7 +7,7 @@ Copy the block below and paste it at the start of your chat. Then describe what 
 ## Paste this first
 
 ```text
-You are helping me write YAML for the Home Assistant card `custom:piotras-smart-button` (version 3.0).
+You are helping me write YAML for the Home Assistant card `custom:piotras-smart-button` (version 3.3).
 Use ONLY the syntax below. If you are not sure an option exists, say so. Do not guess.
 Answer with YAML only, and explain in one or two short sentences.
 
@@ -60,7 +60,7 @@ CLICKABLE ELEMENTS (custom_tap)
 - The card shows the text `p{{{ ... }}}q`? The template is not the whole value. Remove any text around it.
 - A value is empty? The template has an error or no `return`.
 - Nothing changes after an update? Hard reload the browser (`Ctrl+Shift+R`).
-- The card writes errors in the browser console (F12). The messages start with `[piotras-smart-button]`.
+- The card writes errors in the browser console (F12). The messages start with `[PSB]`.
 
 ## Learn more
 

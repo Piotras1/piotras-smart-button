@@ -8,7 +8,7 @@ A card for battery sensors. It works with any entity that has `device_class: bat
 ## What you get
 
 - The icon changes with the charge level, from `mdi:battery-10` up to `mdi:battery`. Below 5% it shows `mdi:battery-alert`.
-- The icon changes to `mdi:battery-charging` when the device is charging. For this you need the extra entity `entity_battery_state` (see below).
+- The icon changes to `mdi:battery-charging` when the device is charging. When the charging sensor reports `full`, the icon is `mdi:battery`. For this you need the extra entity `entity_battery_state` (see below).
 - The icon uses `icon_color` when the device is not charging and `icon_color_on` when it is charging.
 - A bar at the bottom of the card shows the charge in percent. The bar color goes from red (empty) to green (full). A `⚡` sign appears next to the percent when the device is charging. The bar appears when you switch on the slider bar.
 - The state badge shows `ON` when the device is charging and `OFF` in every other case.

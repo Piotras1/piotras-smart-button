@@ -1,4 +1,4 @@
-# 🔹 Navigation Mode (Neumorphic Style)
+# 🧭 Navigation Mode (Neumorphic Style)
 
 A round button that opens another dashboard view. You place a row of these buttons on every view to make a menu. The button for the current view is highlighted.
 

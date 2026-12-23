@@ -1,4 +1,4 @@
-# 🔹 Person & Device Tracker
+# 👤 Person & Device Tracker
 
 A card for `person` and `device_tracker` entities. It shows whether someone is home and how long ago the state changed.
 
